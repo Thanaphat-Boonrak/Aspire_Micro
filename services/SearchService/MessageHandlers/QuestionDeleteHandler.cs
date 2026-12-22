@@ -1,0 +1,15 @@
+using Contracts;
+using SearchService.Models;
+using Typesense;
+
+namespace SearchService.MessageHandlers;
+
+public class QuestionDeleteHandler(ITypesenseClient client)
+{
+    public async Task HandleAsync(QuestionDeleted message)
+    {
+        await client.DeleteDocument<SearchQuestion>("questions", message.QuesitonId);
+
+        Console.WriteLine($"Delete Question id {message.QuesitonId}");
+    }
+}
