@@ -21,6 +21,8 @@
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageReference Include="Polly" Version="8.9.1" />
     <PackageReference Include="WolverineFx.RabbitMQ" Version="7.2.0" />
+    <!-- Aspire resolves YamlDotNet 18.1.0 transitively. Override it for GHSA-r5w3-c3gf-w53h. -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <ItemGroup>
