@@ -3,3 +3,11 @@
 [Oo]bj/
 [Tt]est[Rr]esults/
 artifacts/
+
+# Local IDE and OS files
+.idea/
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
