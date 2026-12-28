@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\MicroserviceWithAspire.ServiceDefaults\MicroserviceWithAspire.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\LearningSpace.ServiceDefaults\LearningSpace.ServiceDefaults.csproj" />
   </ItemGroup>
 
 
