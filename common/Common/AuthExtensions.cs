@@ -25,6 +25,8 @@ public static class AuthExtensions
                             "http://id.thanaphat2005.local/realms/overflow",
                             "http://localhost:6001/realms/overflow",
                         ],
+
+                        ClockSkew = TimeSpan.Zero,
                     };
                 }
             );

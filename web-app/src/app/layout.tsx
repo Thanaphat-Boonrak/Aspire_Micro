@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { NavBar } from "./components/nav/Navbar";
+import { SideMenu } from "./components/SideMenu";
+import { Providers } from "./components/providers";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -19,11 +12,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <body className="flex h-full flex-col bg-default text-foreground">
+        <Providers>
+          <NavBar />
+          <div className="flex grow overflow-auto">
+            <aside className="sticky top-0 basis-1/6 shrink-0 border-r border-default-foreground  px-6 pt-20">
+              <SideMenu />
+            </aside>
+            <main className="h-full w-[60%] pt-20">{children}</main>
+            <aside className="sticky w-full top-0 basis-1/6 shrink-0 px-6 border-l border-default-foreground pt-20">
+              Right Content
+            </aside>
+          </div>
+        </Providers>
+      </body>
     </html>
   );
 }

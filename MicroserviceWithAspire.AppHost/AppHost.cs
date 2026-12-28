@@ -63,6 +63,7 @@ var yarp = builder
         yarpBuilder.AddRoute("/questions/{**catch-all}", questionService);
         yarpBuilder.AddRoute("/tags/{**catch-all}", questionService);
         yarpBuilder.AddRoute("/search/{**catch-all}", searchService);
+        yarpBuilder.AddRoute("/test/{**catch-all}", questionService);
     })
     .WithEnvironment("VIRTUAL_HOST", "api.thanaphat2005.local")
     .WithEnvironment("VIRTUAL_PORT", "5000")
